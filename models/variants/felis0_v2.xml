@@ -1,0 +1,80 @@
+<mujoco model="felis0_v2">
+  <compiler angle="radian" alignfree="false"/>
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81"/>
+  <default>
+    <joint damping="0.02"/>
+    <geom friction="0.8 0.005 0.0001"/>
+  </default>
+  <worldbody>
+    <geom name="floor" type="plane" size="10 10 0.1"/>
+    <body name="front_torso" pos="0 0 2">
+      <freejoint name="root_free"/>
+      <geom name="front_shell" type="box" pos="0.13 0 0" size="0.07 0.08 0.06" mass="0.925"/>
+      <geom name="front_leg_l" type="capsule" fromto="0.14 0.065 -0.06 0.14 0.065 -0.17" size="0.009" mass="0.075"/>
+      <geom name="front_leg_r" type="capsule" fromto="0.14 -0.065 -0.06 0.14 -0.065 -0.17" size="0.009" mass="0.075"/>
+      <geom name="foot_fl" type="sphere" pos="0.14 0.065 -0.18" size="0.015" mass="0.025"/>
+      <geom name="foot_fr" type="sphere" pos="0.14 -0.065 -0.18" size="0.015" mass="0.025"/>
+      <site name="front_frame"/>
+      <body name="rear_torso">
+        <joint name="spine_pitch" type="hinge" axis="0 1 0" range="-1.0472 1.0472"/>
+        <joint name="spine_yaw" type="hinge" axis="0 0 1" range="-1.0472 1.0472"/>
+        <geom name="rear_shell" type="box" pos="-0.13 0 0" size="0.07 0.08 0.06" mass="0.925"/>
+        <geom name="rear_leg_l" type="capsule" fromto="-0.14 0.065 -0.06 -0.14 0.065 -0.17" size="0.009" mass="0.075"/>
+        <geom name="rear_leg_r" type="capsule" fromto="-0.14 -0.065 -0.06 -0.14 -0.065 -0.17" size="0.009" mass="0.075"/>
+        <geom name="foot_rl" type="sphere" pos="-0.14 0.065 -0.18" size="0.015" mass="0.025"/>
+        <geom name="foot_rr" type="sphere" pos="-0.14 -0.065 -0.18" size="0.015" mass="0.025"/>
+        <site name="rear_frame"/>
+        <body name="tail" pos="-0.20 0 0">
+          <joint name="tail_pitch" type="hinge" axis="0 1 0" range="-1.5708 1.5708" damping="0.01"/>
+          <geom name="tail_collision" type="capsule" fromto="0 0 0 -0.27 0 0" size="0.015" mass="0.25"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <pair geom1="front_shell" geom2="rear_shell"/>
+    <pair geom1="front_shell" geom2="rear_leg_l"/>
+    <pair geom1="front_shell" geom2="rear_leg_r"/>
+    <pair geom1="front_shell" geom2="foot_rl"/>
+    <pair geom1="front_shell" geom2="foot_rr"/>
+    <pair geom1="rear_shell" geom2="front_leg_l"/>
+    <pair geom1="rear_shell" geom2="front_leg_r"/>
+    <pair geom1="rear_shell" geom2="foot_fl"/>
+    <pair geom1="rear_shell" geom2="foot_fr"/>
+    <pair geom1="front_leg_l" geom2="rear_leg_l"/>
+    <pair geom1="front_leg_l" geom2="rear_leg_r"/>
+    <pair geom1="front_leg_r" geom2="rear_leg_l"/>
+    <pair geom1="front_leg_r" geom2="rear_leg_r"/>
+    <pair geom1="front_leg_l" geom2="foot_rl"/>
+    <pair geom1="front_leg_l" geom2="foot_rr"/>
+    <pair geom1="front_leg_r" geom2="foot_rl"/>
+    <pair geom1="front_leg_r" geom2="foot_rr"/>
+    <pair geom1="rear_leg_l" geom2="foot_fl"/>
+    <pair geom1="rear_leg_l" geom2="foot_fr"/>
+    <pair geom1="rear_leg_r" geom2="foot_fl"/>
+    <pair geom1="rear_leg_r" geom2="foot_fr"/>
+    <pair geom1="foot_fl" geom2="foot_rl"/>
+    <pair geom1="foot_fl" geom2="foot_rr"/>
+    <pair geom1="foot_fr" geom2="foot_rl"/>
+    <pair geom1="foot_fr" geom2="foot_rr"/>
+    <pair geom1="rear_leg_l" geom2="tail_collision"/>
+    <pair geom1="rear_leg_r" geom2="tail_collision"/>
+    <pair geom1="foot_rl" geom2="tail_collision"/>
+    <pair geom1="foot_rr" geom2="tail_collision"/>
+  </contact>
+  <equality>
+    <joint name="lock_spine_pitch" joint1="spine_pitch" polycoef="0 0 0 0 0" active="false" solref="0.01 1"/>
+    <joint name="lock_spine_yaw" joint1="spine_yaw" polycoef="0 0 0 0 0" active="false" solref="0.01 1"/>
+    <joint name="lock_tail_pitch" joint1="tail_pitch" polycoef="0 0 0 0 0" active="false" solref="0.01 1"/>
+  </equality>
+  <actuator>
+    <motor name="motor_spine_pitch" joint="spine_pitch" gear="1" ctrllimited="true" ctrlrange="-8 8" forcelimited="true" forcerange="-8 8"/>
+    <motor name="motor_spine_yaw" joint="spine_yaw" gear="1" ctrllimited="true" ctrlrange="-8 8" forcelimited="true" forcerange="-8 8"/>
+    <motor name="motor_tail_pitch" joint="tail_pitch" gear="1" ctrllimited="true" ctrlrange="-2 2" forcelimited="true" forcerange="-2 2"/>
+  </actuator>
+  <sensor>
+    <subtreecom name="com" body="front_torso"/>
+    <subtreelinvel name="com_velocity" body="front_torso"/>
+    <subtreeangmom name="angular_momentum" body="front_torso"/>
+  </sensor>
+</mujoco>

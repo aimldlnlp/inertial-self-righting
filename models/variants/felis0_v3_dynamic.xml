@@ -1,0 +1,145 @@
+<mujoco model="felis0_v3_dynamic">
+  <compiler angle="radian" alignfree="false" />
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" />
+  <default>
+    <joint damping="0.02" />
+    <geom friction="0.8 0.005 0.0001" />
+  </default>
+  <worldbody>
+    <geom name="floor" type="plane" size="10 10 0.1" />
+    <body name="front_torso" pos="0 0 2">
+      <freejoint name="root_free" />
+      <geom name="front_shell" type="box" pos="0.13 0 0" size="0.07 0.08 0.06" mass=".725" />
+      <geom name="front_leg_l" type="capsule" fromto="0.14 0.065 -0.06 0.14 0.065 -0.17" size="0.009" mass="0.075" />
+      <geom name="front_leg_r" type="capsule" fromto="0.14 -0.065 -0.06 0.14 -0.065 -0.17" size="0.009" mass="0.075" />
+      <geom name="foot_fl" type="sphere" pos="0.14 0.065 -0.18" size="0.015" mass="0.025" />
+      <geom name="foot_fr" type="sphere" pos="0.14 -0.065 -0.18" size="0.015" mass="0.025" />
+      <site name="front_frame" />
+      <body name="rear_torso">
+        <geom name="rear_shell" type="box" pos="-0.13 0 0" size="0.07 0.08 0.06" mass=".725" />
+        <geom name="rear_leg_l" type="capsule" fromto="-0.14 0.065 -0.06 -0.14 0.065 -0.17" size="0.009" mass="0.075" />
+        <geom name="rear_leg_r" type="capsule" fromto="-0.14 -0.065 -0.06 -0.14 -0.065 -0.17" size="0.009" mass="0.075" />
+        <geom name="foot_rl" type="sphere" pos="-0.14 0.065 -0.18" size="0.015" mass="0.025" />
+        <geom name="foot_rr" type="sphere" pos="-0.14 -0.065 -0.18" size="0.015" mass="0.025" />
+        <site name="rear_frame" />
+        <body name="tail" pos="-0.20 0 0">
+          <geom name="tail_collision" type="capsule" fromto="0 0 0 -0.27 0 0" size="0.015" mass="0.25" />
+        </body>
+        <joint name="spine_roll" type="hinge" axis="1 0 0" range="-1.0471975511965976 1.0471975511965976" />
+        <body name="rear_ballast_left" pos="-0.225 0.04 0">
+          <joint name="rear_ballast_left" axis="0 1 0" type="slide" range="0 0.211" />
+          <geom name="rear_ballast_left" type="sphere" size=".016" mass=".10" />
+        </body>
+        <body name="rear_ballast_right" pos="-0.225 -0.04 0">
+          <joint name="rear_ballast_right" axis="0 -1 0" type="slide" range="0 0.211" />
+          <geom name="rear_ballast_right" type="sphere" size=".016" mass=".10" />
+        </body>
+      </body>
+      <body name="front_ballast_left" pos="0.225 0.04 0">
+        <joint name="front_ballast_left" axis="0 1 0" type="slide" range="0 0.211" />
+        <geom name="front_ballast_left" type="sphere" size=".016" mass=".10" />
+      </body>
+      <body name="front_ballast_right" pos="0.225 -0.04 0">
+        <joint name="front_ballast_right" axis="0 -1 0" type="slide" range="0 0.211" />
+        <geom name="front_ballast_right" type="sphere" size=".016" mass=".10" />
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <pair geom1="front_shell" geom2="rear_shell" />
+    <pair geom1="front_shell" geom2="rear_leg_l" />
+    <pair geom1="front_shell" geom2="rear_leg_r" />
+    <pair geom1="front_shell" geom2="foot_rl" />
+    <pair geom1="front_shell" geom2="foot_rr" />
+    <pair geom1="rear_shell" geom2="front_leg_l" />
+    <pair geom1="rear_shell" geom2="front_leg_r" />
+    <pair geom1="rear_shell" geom2="foot_fl" />
+    <pair geom1="rear_shell" geom2="foot_fr" />
+    <pair geom1="front_leg_l" geom2="rear_leg_l" />
+    <pair geom1="front_leg_l" geom2="rear_leg_r" />
+    <pair geom1="front_leg_r" geom2="rear_leg_l" />
+    <pair geom1="front_leg_r" geom2="rear_leg_r" />
+    <pair geom1="front_leg_l" geom2="foot_rl" />
+    <pair geom1="front_leg_l" geom2="foot_rr" />
+    <pair geom1="front_leg_r" geom2="foot_rl" />
+    <pair geom1="front_leg_r" geom2="foot_rr" />
+    <pair geom1="rear_leg_l" geom2="foot_fl" />
+    <pair geom1="rear_leg_l" geom2="foot_fr" />
+    <pair geom1="rear_leg_r" geom2="foot_fl" />
+    <pair geom1="rear_leg_r" geom2="foot_fr" />
+    <pair geom1="foot_fl" geom2="foot_rl" />
+    <pair geom1="foot_fl" geom2="foot_rr" />
+    <pair geom1="foot_fr" geom2="foot_rl" />
+    <pair geom1="foot_fr" geom2="foot_rr" />
+    <pair geom1="rear_leg_l" geom2="tail_collision" />
+    <pair geom1="rear_leg_r" geom2="tail_collision" />
+    <pair geom1="foot_rl" geom2="tail_collision" />
+    <pair geom1="foot_rr" geom2="tail_collision" />
+    <pair geom1="front_ballast_left" geom2="front_shell" />
+    <pair geom1="front_ballast_left" geom2="front_leg_l" />
+    <pair geom1="front_ballast_left" geom2="front_leg_r" />
+    <pair geom1="front_ballast_left" geom2="foot_fl" />
+    <pair geom1="front_ballast_left" geom2="foot_fr" />
+    <pair geom1="front_ballast_left" geom2="rear_shell" />
+    <pair geom1="front_ballast_left" geom2="rear_leg_l" />
+    <pair geom1="front_ballast_left" geom2="rear_leg_r" />
+    <pair geom1="front_ballast_left" geom2="foot_rl" />
+    <pair geom1="front_ballast_left" geom2="foot_rr" />
+    <pair geom1="front_ballast_left" geom2="tail_collision" />
+    <pair geom1="front_ballast_right" geom2="front_shell" />
+    <pair geom1="front_ballast_right" geom2="front_leg_l" />
+    <pair geom1="front_ballast_right" geom2="front_leg_r" />
+    <pair geom1="front_ballast_right" geom2="foot_fl" />
+    <pair geom1="front_ballast_right" geom2="foot_fr" />
+    <pair geom1="front_ballast_right" geom2="rear_shell" />
+    <pair geom1="front_ballast_right" geom2="rear_leg_l" />
+    <pair geom1="front_ballast_right" geom2="rear_leg_r" />
+    <pair geom1="front_ballast_right" geom2="foot_rl" />
+    <pair geom1="front_ballast_right" geom2="foot_rr" />
+    <pair geom1="front_ballast_right" geom2="tail_collision" />
+    <pair geom1="front_ballast_right" geom2="front_ballast_left" />
+    <pair geom1="rear_ballast_left" geom2="front_shell" />
+    <pair geom1="rear_ballast_left" geom2="front_leg_l" />
+    <pair geom1="rear_ballast_left" geom2="front_leg_r" />
+    <pair geom1="rear_ballast_left" geom2="foot_fl" />
+    <pair geom1="rear_ballast_left" geom2="foot_fr" />
+    <pair geom1="rear_ballast_left" geom2="rear_shell" />
+    <pair geom1="rear_ballast_left" geom2="rear_leg_l" />
+    <pair geom1="rear_ballast_left" geom2="rear_leg_r" />
+    <pair geom1="rear_ballast_left" geom2="foot_rl" />
+    <pair geom1="rear_ballast_left" geom2="foot_rr" />
+    <pair geom1="rear_ballast_left" geom2="tail_collision" />
+    <pair geom1="rear_ballast_left" geom2="front_ballast_left" />
+    <pair geom1="rear_ballast_left" geom2="front_ballast_right" />
+    <pair geom1="rear_ballast_right" geom2="front_shell" />
+    <pair geom1="rear_ballast_right" geom2="front_leg_l" />
+    <pair geom1="rear_ballast_right" geom2="front_leg_r" />
+    <pair geom1="rear_ballast_right" geom2="foot_fl" />
+    <pair geom1="rear_ballast_right" geom2="foot_fr" />
+    <pair geom1="rear_ballast_right" geom2="rear_shell" />
+    <pair geom1="rear_ballast_right" geom2="rear_leg_l" />
+    <pair geom1="rear_ballast_right" geom2="rear_leg_r" />
+    <pair geom1="rear_ballast_right" geom2="foot_rl" />
+    <pair geom1="rear_ballast_right" geom2="foot_rr" />
+    <pair geom1="rear_ballast_right" geom2="tail_collision" />
+    <pair geom1="rear_ballast_right" geom2="front_ballast_left" />
+    <pair geom1="rear_ballast_right" geom2="front_ballast_right" />
+    <pair geom1="rear_ballast_right" geom2="rear_ballast_left" />
+  </contact>
+  <equality>
+    <joint name="front_symmetric_ballast" joint1="front_ballast_left" joint2="front_ballast_right" polycoef="0 1 0 0 0" />
+    <joint name="rear_symmetric_ballast" joint1="rear_ballast_left" joint2="rear_ballast_right" polycoef="0 1 0 0 0" />
+  </equality>
+  <actuator>
+    <motor name="motor_spine_roll" joint="spine_roll" ctrllimited="true" ctrlrange="-8 8" forcelimited="true" forcerange="-8 8" />
+    <motor name="motor_front_ballast_left" joint="front_ballast_left" gear="1" ctrllimited="true" ctrlrange="-60.0 60.0" forcelimited="true" forcerange="-60.0 60.0" />
+    <motor name="motor_front_ballast_right" joint="front_ballast_right" gear="1" ctrllimited="true" ctrlrange="-60.0 60.0" forcelimited="true" forcerange="-60.0 60.0" />
+    <motor name="motor_rear_ballast_left" joint="rear_ballast_left" gear="1" ctrllimited="true" ctrlrange="-60.0 60.0" forcelimited="true" forcerange="-60.0 60.0" />
+    <motor name="motor_rear_ballast_right" joint="rear_ballast_right" gear="1" ctrllimited="true" ctrlrange="-60.0 60.0" forcelimited="true" forcerange="-60.0 60.0" />
+  </actuator>
+  <sensor>
+    <subtreecom name="com" body="front_torso" />
+    <subtreelinvel name="com_velocity" body="front_torso" />
+    <subtreeangmom name="angular_momentum" body="front_torso" />
+  </sensor>
+</mujoco>

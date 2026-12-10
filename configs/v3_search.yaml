@@ -1,0 +1,21 @@
+seed: 42
+height_m: 6.0
+control_dt_s: 0.01
+twist_limit_nm: 8.0
+ballast_force_n: 60.0
+ballast_screen_speed_m_s: 8.0
+ballast_mechanical_power_w: 240.0
+historical_tilt_deg: 66.02825837809515
+material_gain_deg: 3.0
+pilot_evaluations: 12
+stall_evaluations: 10
+max_evaluations: 40
+parameter_names: [duration_s, switch_share, overlap, twist_amplitude_fraction, stroke_fraction, cycle_skew]
+baseline: [0.996, 0.318, 0.0, 0.96, 0.99, 0.0]
+bounds:
+  - [0.96, 1.06]
+  - [0.30, 0.43]
+  - [0.0, 0.38]
+  - [0.84, 0.99]
+  - [0.84, 0.995]
+  - [-0.15, 0.15]

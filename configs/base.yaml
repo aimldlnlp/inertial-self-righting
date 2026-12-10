@@ -1,0 +1,11 @@
+model: models/felis0.xml
+variant: M3
+physics:
+  timestep_s: 0.002
+  control_interval_s: 0.01
+  integrator: implicitfast
+  gravity_m_s2: [0, 0, -9.81]
+actuators:
+  spine_pitch: {limit_rad: 1.0472, kp: 25, kd: 1.5, torque_nm: 8}
+  spine_yaw: {limit_rad: 1.0472, kp: 25, kd: 1.5, torque_nm: 8}
+  tail_pitch: {limit_rad: 1.5708, kp: 8, kd: 0.4, torque_nm: 2}

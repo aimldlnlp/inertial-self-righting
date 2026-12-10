@@ -1,0 +1,32 @@
+# Keep internal notes and generated output local. The root README is public.
+*.md
+!/README.md
+/docs/
+/reports/
+/runs/
+/assets/
+/tools/
+/.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+/requirements-win-py312.txt
+
+# Publish control and physics code, but not visual production scripts.
+/scripts/*
+!/scripts/smoke.py
+
+# Publish tests that are self-contained in the public package.
+/tests/*
+!/tests/test_metrics.py
+!/tests/test_verification.py
+!/tests/test_phase6_scenarios.py
+
+# Historical visual models depend on local-only meshes.
+/models/variants/inertial-specimen-*.xml
+/models/variants/felis0_showcase_*.xml
+/models/variants/felis0_final_visual_*.xml
+/models/variants/felis0_drop_*.xml
